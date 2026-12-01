@@ -18,7 +18,7 @@ def game_ply():
     plyer_two = {"name": name_two,"amont": amont_ply}
     
     while True:
-        menu = print(f"""
+        print(f"""
         === Monopoly ===
         plyer_one : {plyer_one}
         plyer_two : {plyer_two}
@@ -42,17 +42,14 @@ def game_ply():
         status = checker(board_location,plyer_one,plyer_two)#הפונקצייה בודקת סוג נכס אם פנןי ןהאם רוצה ליקנות ומחזירה מחיר או none
         
         purchase = field_builder(board_location,status,amont_ply,plyer_one)#בןדק אם יש מספיק כסף אם כן קונה
-        if purchase == type(9):
-            amont_ply == purchase
-            list_gema = {"":plyer_one,"bord":rolling_dice,"amont":amont_ply}
-
-
-
-
-
-        
-        if purchase == None:    
+        if type(purchase)== type(9):
+            list_gema = {'':plyer_one["name"],"bord":rolling_dice,"amont":purchase}
+            print(list_gema)
             
+        if purchase == None: 
+            break
+        else:
+
             print("Second Player's Turn")
             
             rolling_dice = dice()#יוצר שני קוביות ומחזיר את תוצאת הקוביות
@@ -64,12 +61,15 @@ def game_ply():
             status = checker_pley_two(board_location,plyer_one,plyer_two)#הפונקצייה בודקת סוג נכס אם פנןי ןהאם רוצה ליקנות ומחזירה מחיר או none
                     
             purchase = field_builder(board_location,status,amont_ply,plyer_one)#בןדק אם יש מספיק כסף אם כן קונה
+            if type(purchase)== type(9):
+                list_gema = {"":plyer_one,"bord":rolling_dice,"amont":purchase}
             
             print(f"""
-        === You are bankrupt ===
-        plyer_one : {list_gema}
-        plyer_two : {plyer_two}
-        Your dice :{rolling_dice}
-        The game is over you lost.
-        """)
-            break
+            === You are bankrupt ===
+            plyer_one : {list_gema}
+            plyer_two : {plyer_two}
+            Your dice :{rolling_dice}
+            The game is over you lost.
+            """)
+            if purchase == None: 
+                break
