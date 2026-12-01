@@ -42,7 +42,7 @@ def game_ply():
         status = checker(board_location,plyer_one,plyer_two)#הפונקצייה בודקת סוג נכס אם פנןי ןהאם רוצה ליקנות ומחזירה מחיר או none
         
         purchase = field_builder(board_location,status,amont_ply,plyer_one)#בןדק אם יש מספיק כסף אם כן קונה
-        if type(purchase)== type(9):
+        if purchase != None:
             list_gema = {'':plyer_one["name"],"bord":rolling_dice,"amont":purchase}
             print(list_gema)
             
@@ -61,7 +61,7 @@ def game_ply():
             status = checker_pley_two(board_location,plyer_one,plyer_two)#הפונקצייה בודקת סוג נכס אם פנןי ןהאם רוצה ליקנות ומחזירה מחיר או none
                     
             purchase = field_builder(board_location,status,amont_ply,plyer_one)#בןדק אם יש מספיק כסף אם כן קונה
-            if type(purchase)== type(9):
+            if purchase != None:
                 list_gema = {"":plyer_one,"bord":rolling_dice,"amont":purchase}
             
             print(f"""

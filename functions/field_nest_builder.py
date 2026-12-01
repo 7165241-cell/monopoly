@@ -1,5 +1,5 @@
 def  field_builder(board_location,status,amont_ply,plyer_one):
-    if type(status) == type(9):
+    if status != None:
         if amont_ply < status:
             return None
         elif amont_ply >= status:
